@@ -1,0 +1,209 @@
+.sidebar {
+  width: 22rem;
+  height: 100vh;
+  position: relative;
+  background: #f7f7fb;
+}
+
+.heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2rem 0 1rem;
+  position: sticky;
+  top: 0;
+  background: #f7f7fb;
+  z-index: 1;
+}
+
+.groupList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: calc(100vh - 16.5vh);
+  overflow-y: auto;
+}
+
+.groupItem {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.groupItem:hover { 
+  background: #2f2f2f33;
+ }
+
+.active { 
+  background: #2f2f2f33;
+ }
+
+.avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin-left: 2rem;
+}
+
+.label {
+  color: #222;
+  text-transform: capitalize;
+  font-size: large;
+  font-weight: 600;
+}
+
+.addNoteBtn {
+  position: absolute;
+  bottom: 2rem;
+  right: 1.7rem;
+  background-color: #16008b;
+  padding: 0.75rem 0.9rem;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.addNoteBtn img { 
+  height: 1.3rem; 
+}
+
+@media (max-width: 640px) {
+  .sidebar {
+    width: 100%;
+    height: 100vh;
+    border: 1px solid white;
+  }
+
+  .avatar{
+    width: 5rem;
+    height: 5rem;
+    font-size: 2rem;
+  }
+
+  .label{
+    font-size: 2rem;
+  }
+
+  .heading{
+    font-size: 1.6rem;
+    justify-content: start;
+    padding-top: 1.7rem;
+    padding-bottom: 1rem;
+    padding-left: 4rem;
+  }
+
+  .groupList{
+    height: 49rem;
+    padding-left: 2.5rem;
+  }
+
+  .groupItem{
+    font-size: 2rem;
+  }
+
+  .addNoteBtn{
+    bottom: 2rem;
+    right: 2rem;
+    padding: 1.7rem 2rem;
+  }
+
+  .addNoteBtn img { height: 2rem; }
+}
+
+
+@media (max-width: 480px) {
+  .sidebar {
+    width: 100%;
+    height: 100vh;
+    border: 1px solid white;
+  }
+
+  .avatar{
+    width: 5rem;
+    height: 5rem;
+    font-size: 2rem;
+  }
+
+  .label{
+    font-size: 2rem;
+  }
+
+  .heading{
+    font-size: 1.6rem;
+    justify-content: start;
+    padding-top: 1.7rem;
+    padding-bottom: 1rem;
+  }
+
+  .groupList{
+    height: 49rem;
+    padding-left: 2.5rem;
+  }
+
+  .groupItem{
+    font-size: 2rem;
+  }
+
+  .addNoteBtn{
+    bottom: 2rem;
+    right: 2rem;
+    padding: 1.7rem 2rem;
+  }
+
+}
+
+
+@media (min-width: 320px) and (max-width: 390px){
+  .sidebar {
+    width: 100%;
+    height: 100vh;
+    border: 1px solid white;
+  }
+
+  .avatar{
+    width: 5rem;
+    height: 5rem;
+    font-size: 2rem;
+  }
+
+  .label{
+    font-size: 2rem;
+  }
+
+  .heading{
+    font-size: 1.6rem;
+    justify-content: start;
+    padding-top: 1.7rem;
+    padding-bottom: 1rem;
+    font-size: large;
+  }
+
+  .groupList{
+    height: 49rem;
+    padding-left: 1rem;
+  }
+
+  .groupItem{
+    font-size: 2rem;
+  }
+
+  .addNoteBtn{
+    bottom: 2rem;
+    right: 2rem;
+    padding: 1.7rem 2rem;
+  }
+
+}

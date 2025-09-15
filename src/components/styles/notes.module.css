@@ -1,0 +1,252 @@
+:root {
+  --brand: #0d2b8b;
+  --text: #111827;
+  --muted: #666;
+  --note-bg: #ffffff;
+  --shadow: 0 3px 10px rgba(0, 0, 0, 0.379);
+  --composer-h: 11rem;
+}
+
+.notesContainer {
+  width: 100%;
+  height: 100vh;
+  background-color: #DAE5F5;
+  position: relative;
+  overflow: hidden;
+  color: var(--text);
+}
+
+.groupHeader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  background: var(--brand);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  color: #fff;
+  z-index: 2;
+  text-transform: capitalize;
+}
+
+.headerAvatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+.headerTitle {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.feed {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 1;
+  scroll-behavior: smooth;
+}
+
+.listWrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-right: 2px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-auto-rows: min-content;
+  gap: 1rem;
+}
+
+.noteItem {
+  width: 100%;
+  background: var(--note-bg);
+  border-radius: 5px;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.noteText {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  flex: 1;
+  margin-right: 1rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-y: auto;
+}
+
+.noteTime {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  align-self: flex-end;
+  margin-top: 1.5rem;
+}
+
+.noteForm {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--brand);
+  padding: 1rem 1rem 1.25rem 1rem;
+  height: var(--composer-h);
+  border-bottom-left-radius: 1rem;
+  display: grid;
+  grid-template-areas: "ta";
+  z-index: 3;
+}
+
+.noteFormTextarea {
+  grid-area: ta;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  padding-right: 4rem;
+  padding-bottom: 3.25rem;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  line-height: 1.45;
+  resize: none;
+  display: block;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.noteFormTextarea::placeholder {
+  color: #9aa3b2;
+}
+
+.sendBtn {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 2rem;
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+.sendBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.sendBtn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.sendBtn:disabled {
+  cursor: default;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.sendIcon {
+  height: 1.5rem;
+  display: block;
+}
+
+.feed::-webkit-scrollbar {
+  width: 8px;
+}
+.feed::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+}
+.feed::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.backBtn {
+  display: none;
+  margin-right: 8px;
+  cursor: pointer;
+  height: 1.3rem;
+}
+
+@media (max-width: 640px) {
+
+  .backBtn {
+    display: inline-block;
+  }
+
+  .groupHeader {
+    height: 6rem;
+  }
+
+  .headerAvatar{
+    font-size: 2rem;
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .feed {
+    padding: 3rem 1.5rem;
+  }
+
+  .noteForm {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--brand);
+    padding: 1rem 1rem 1.25rem 1rem;
+    height: var(--composer-h);
+    border-bottom-left-radius: 0;
+    display: grid;
+    grid-template-areas: "ta";
+    z-index: 3;
+  }
+
+  .noteFormTextarea{
+    font-size: 1.5rem;
+  }
+
+  .noteItem {
+    border-radius: 10px;
+    padding: 0.875rem;
+  }
+  .headerTitle {
+    font-size: 2rem;
+    margin-left: 1rem;
+  }
+}
+

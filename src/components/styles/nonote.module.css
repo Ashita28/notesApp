@@ -1,0 +1,35 @@
+.noNote {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: #dae5f5;
+
+  & .heroImg {
+    height: 17rem;
+  }
+
+  & header {
+    width: 30rem;
+    font-weight: bold;
+    word-wrap: break-word;
+    line-height: 1.5;
+  }
+}
+
+.footerContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  position: fixed;
+  bottom: 0;
+  margin-bottom: 1rem;
+
+  & img {
+    height: 1rem;
+  }
+}
